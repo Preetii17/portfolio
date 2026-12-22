@@ -1,0 +1,236 @@
+:root { --ink: #101A33; --paper: #F3F6F8; --yellow: #F2C14E;
+  --side: max(1.5rem, (100% - 960px) / 2); }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 1.05rem/1.6 "Atkinson Hyperlegible", sans-serif; }
+h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.05; }
+h2 { font-size: clamp(2.5rem, 7vw, 4.5rem); margin: 0 0 2rem; }
+h3 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 0 0 1rem; }
+a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+header { min-height: 100vh; box-sizing: border-box; padding: 1.5rem var(--side);
+  display: flex; flex-direction: column; justify-content: center; gap: 2rem;
+  background: var(--ink); color: white; }
+nav { display: flex; gap: 1.5rem; justify-content: flex-end; }
+canvas { width: 100%; image-rendering: pixelated; touch-action: pan-y; cursor: crosshair; }
+header p { max-width: 45ch; font-size: 1.25rem; margin: 0; }
+
+section { padding: 5rem var(--side); }
+section p { max-width: 60ch; }
+#projects { padding-left: 0; padding-right: 0; padding-bottom: 0; }
+#projects h2 { padding: 0 var(--side); }
+article { padding: 5rem var(--side); color: white; }
+#donorhub { background: #A3213A; }
+#chatbot { background: #0B615A; }
+#skills li { font-size: 1.3rem; margin-bottom: .75rem; }
+#contact { background: var(--yellow); }
+
+nav, a, #skills li { font-family: "JetBrains Mono", monospace; }
+header p, article h3 + p { font: italic 1.8rem/1.25 "Instrument Serif", serif; }
+
+header { min-height: 0; padding-top: 1.5rem; padding-bottom: 2.5rem; }
+section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+article { padding-top: 3rem; padding-bottom: 3rem; }
+#projects { padding-top: 2.5rem; }
+#projects h2 { font-size: clamp(4rem, 14vw, 9rem); margin-bottom: 1rem; }
+
+#skills ul { display: flex; flex-wrap: wrap; gap: .75rem; padding: 0; list-style: none; }
+#skills li { border: 2px solid var(--ink); padding: .6rem 1rem; margin: 0; font-size: 1rem; }
+
+@media (min-width: 700px) {
+  header { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; }
+  nav { grid-column: 1 / -1; }
+
+  section:not(#projects), article {
+    display: grid; grid-template-columns: 1fr 2fr;
+    column-gap: 2rem; align-content: start; justify-items: start;
+  }
+  section:not(#projects) > * { grid-column: 2; }
+  section:not(#projects) > h2 { grid-column: 1; grid-row: 1 / span 4;
+    font-size: 2.5rem; margin: 0; }
+  article > * { grid-column: 2; }
+  article > h3 { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+}
+
+/* dark theme */
+:root { color-scheme: dark; }
+body { background: #0E1426; color: #E8ECF6; }
+header { background: #080C18; }
+#donorhub { background: #4A1423; }
+#chatbot { background: #0A3A37; }
+#contact { background: #161E36; }
+h2 { color: var(--yellow); }
+#skills li { border-color: #45527A; }
+
+/* hover effects */
+a, #skills li { transition: color .2s, background-color .2s, border-color .2s, transform .2s; }
+a:hover, a:focus-visible { color: var(--yellow); }
+#skills li:hover { background: var(--yellow); border-color: var(--yellow);
+  color: #0E1426; transform: translateY(-4px); }
+
+article { transition: box-shadow .25s; }
+article:hover { box-shadow: inset 12px 0 0 var(--yellow); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  #skills li:hover { transform: none; }
+}
+
+.ticker { overflow: hidden; white-space: nowrap; background: var(--yellow);
+  color: #0E1426; font: 500 1.1rem "JetBrains Mono", monospace; }
+.ticker div { display: flex; width: max-content; animation: slide 25s linear infinite; }
+.ticker span { padding: .8rem 0; }
+.ticker:hover div { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+header p::after { content: "▌"; color: var(--yellow); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker div, header p::after { animation: none; }
+}
+
+/* blueprint grid */
+header, #projects, #skills, #contact {
+  background-image:
+    linear-gradient(#ffffff12 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+#projects, #skills, #contact { background-color: #1F2C55; }
+
+/* project drawings */
+#projects { padding-bottom: 1rem; }
+#donorhub, #chatbot {
+  background: transparent;
+  border: 1px dashed #CFE0FF;
+  margin: 0 var(--side) 2rem;
+  padding: 2rem;
+}
+article::after {
+  grid-column: 2;
+  margin-top: 1.25rem;
+  font: 500 .9rem "JetBrains Mono", monospace;
+  color: var(--yellow);
+}
+#donorhub::after { content: "browser → Express API → MySQL"; }
+#chatbot::after { content: "question → Python → Gemini API"; }
+
+/* skills */
+#skills li { border: 1px dashed #CFE0FF; }
+
+
+/* grid on About, gradient down to Projects */
+header, #about {
+  background-image:
+    linear-gradient(#ffffff12 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff12 1px, transparent 1px),
+    linear-gradient(var(--from), var(--to));
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+header { --from: #080C18; --to: #121B36; }
+#about { --from: #121B36; --to: #1F2C55; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* project boxes rise as you scroll */
+  #donorhub, #chatbot {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+
+  /* flow line types itself */
+  article::after { animation: type 4s steps(32) infinite; }
+
+  /* skills slide in one after another */
+  #skills li {
+    animation: slide-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+  #skills li:nth-child(2) { animation-range: entry 20% cover 28%; }
+  #skills li:nth-child(3) { animation-range: entry 40% cover 31%; }
+  #skills li:nth-child(4) { animation-range: entry 60% cover 34%; }
+  #skills li:nth-child(5) { animation-range: entry 80% cover 37%; }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 80px; } }
+@keyframes slide-in { from { opacity: 0; translate: -120px 0; } }
+@keyframes type {
+  from { clip-path: inset(0 100% 0 0); }
+  60%, to { clip-path: inset(0 0 0 0); }
+}
+
+/* contact */
+#contact a { display: inline-block; }
+#contact p:first-of-type a {
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  overflow-wrap: anywhere;
+  background: linear-gradient(100deg, #E8ECF6 40%, #F2C14E 50%, #E8ECF6 60%)
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#contact p:not(:first-of-type) a {
+  border: 1px dashed #CFE0FF;
+  padding: .7rem 1.4rem;
+  text-decoration: none;
+}
+#contact p:not(:first-of-type) a:hover {
+  background: var(--yellow);
+  color: #0E1426;
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #contact p:first-of-type a { animation: shine 4s linear infinite; }
+  #contact p {
+    animation: pop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -67% 0; } }
+@keyframes pop { from { opacity: 0; scale: .7; } }
+
+/* top navigation */
+nav { gap: .75rem; }
+nav a {
+  border: 1px dashed #CFE0FF;
+  padding: .6rem 1.2rem;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, transform .2s;
+}
+nav a::before { content: "./"; color: var(--yellow); }
+nav a:hover, nav a:focus-visible {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #0E1426;
+  transform: translateY(-4px);
+}
+nav a:hover::before, nav a:focus-visible::before { color: #0E1426; }
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a { animation: drop .6s ease-out backwards; }
+  nav a:nth-child(2) { animation-delay: .15s; }
+  nav a:nth-child(3) { animation-delay: .3s; }
+}
+@keyframes drop { from { opacity: 0; translate: 0 -30px; } }
+
+/* contact icons */
+#contact a::before {
+  font-family: "Font Awesome 6 Brands";
+  font-weight: 400;
+  margin-right: .6em;
+  display: inline-block;
+}
+#contact p:nth-of-type(1) a::before {
+  content: "\f0e0";               /* envelope */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--yellow);
+}
+#contact p:nth-of-type(2) a::before { content: "\f08c"; }  /* LinkedIn */
+#contact p:nth-of-type(3) a::before { content: "\f09b"; }  /* GitHub */
